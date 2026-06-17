@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="花蓮帝居廟米粉羹 - 廟口傳承的古早味美食點餐網站。提供美味米粉羹、古早味紅茶與香滷茶葉蛋，即時線上點餐，美味免等待！">
+  <meta name="keywords" content="花蓮帝居廟米粉羹, 米粉羹, 紅茶, 茶葉蛋, 花蓮美食, 線上點餐">
+  <title>花蓮帝居廟米粉羹 | 線上點餐系統</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Header -->
+  <header id="main-header">
+    <div class="container header-container">
+      <div class="logo-section">
+        <div class="logo-icon">廟</div>
+        <div class="logo-text">
+          <h1>花蓮帝居廟米粉羹</h1>
+          <span>營業中</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="cart-trigger-btn" class="btn btn-outline cart-trigger" aria-label="打開購物車">
+          <i class="fa-solid fa-shopping-basket"></i>
+          <span>購物車</span>
+          <div id="cart-badge-count" class="cart-count" style="display: none;">0</div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Areas -->
+  <main class="container">
+    
+    <!-- 1. MENU SCREEN -->
+    <section id="menu-screen" class="menu-section fade-in">
+      <!-- Hero Header -->
+      <div class="hero">
+        <div class="hero-badge">
+          <i class="fa-solid fa-fire-flame-curved"></i> 廟口在地老字號，美味首選
+        </div>
+        <h2>傳承廟口古早味</h2>
+        <p>每一口都是對經典的溫暖堅持，手工羹底與Q彈米粉的完美融合，搭配古早味紅茶與精滷茶葉蛋，最純粹的在地美食。</p>
+        <div class="hero-meta">
+          <span><i class="fa-regular fa-clock"></i> 營業時間：06:00 - 13:00</span>
+          <span><i class="fa-solid fa-location-dot"></i> 花蓮縣花蓮市帝居廟旁</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">美味菜單</h3>
+      
+      <!-- Menu Grid -->
+      <div class="menu-grid" id="menu-items-grid">
+        
+        <!-- Item 1: 米粉羹 -->
+        <article class="menu-card" data-item-id="mfg">
+          <div class="menu-image-container">
+            <span class="menu-tag">招牌必點</span>
+            <div class="menu-image-placeholder">🥣</div>
+          </div>
+          <div class="menu-info">
+            <div class="menu-info-header">
+              <h4 class="menu-title">招牌米粉羹</h4>
+              <span class="menu-price">$40</span>
+            </div>
+            <p class="menu-desc">滑溜的細米粉吸附著鮮甜的羹湯，加入大骨高湯與滿滿誠意，再撒上些許香菜與特製蒜泥，香氣四溢、暖胃又飽足。</p>
+            <button class="btn btn-primary add-to-cart-btn" data-item-id="mfg" id="btn-add-mfg">
+              <i class="fa-solid fa-plus"></i> 選擇配料與加點
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 2: 紅茶 -->
+        <article class="menu-card" data-item-id="hc">
+          <div class="menu-image-container">
+            <span class="menu-tag">消暑解膩</span>
+            <div class="menu-image-placeholder">🥤</div>
+          </div>
+          <div class="menu-info">
+            <div class="menu-info-header">
+              <h4 class="menu-title">古早味紅茶</h4>
+              <span class="menu-price">$15</span>
+            </div>
+            <p class="menu-desc">純手工熬煮的傳統紅茶，決明子獨特香氣甘醇回甘，甜而不膩，是搭配米粉羹最對味的經典解渴良伴。</p>
+            <button class="btn btn-primary add-to-cart-btn" data-item-id="hc" id="btn-add-hc">
+              <i class="fa-solid fa-plus"></i> 選擇甜度與冰量
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 3: 茶葉蛋 -->
+        <article class="menu-card" data-item-id="cyd">
+          <div class="menu-image-container">
+            <span class="menu-tag">熱銷小點</span>
+            <div class="menu-image-placeholder">🥚</div>
+          </div>
+          <div class="menu-info">
+            <div class="menu-info-header">
+              <h4 class="menu-title">香滷茶葉蛋</h4>
+              <span class="menu-price">$10</span>
+            </div>
+            <p class="menu-desc">精選雞蛋，以中藥材與香醇茶葉慢火滷製，蛋白Q彈、蛋黃綿密，滷汁香氣完全滲透入味，大人小孩都愛吃。</p>
+            <button class="btn btn-primary add-to-cart-btn" data-item-id="cyd" id="btn-add-cyd">
+              <i class="fa-solid fa-plus"></i> 直接加入購物車
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 2. CHECKOUT SCREEN -->
+    <section id="checkout-screen" class="checkout-section fade-in">
+      <h3 class="section-title">填寫訂單資訊</h3>
+      <div class="checkout-grid">
+        
+        <!-- Left: Form -->
+        <div class="checkout-card">
+          <div class="form-group-toggle">
+            <button type="button" class="form-toggle-btn active" id="toggle-takeout" data-mode="takeout">
+              <i class="fa-solid fa-bag-shopping"></i> 外帶自取
+            </button>
+            <button type="button" class="form-toggle-btn" id="toggle-dinein" data-mode="dinein">
+              <i class="fa-solid fa-utensils"></i> 內用現場吃
+            </button>
+          </div>
+
+          <form id="checkout-order-form">
+            <div class="form-fields">
+              
+              <!-- Takeout Fields -->
+              <div id="takeout-fields" class="form-row">
+                <div class="form-group">
+                  <label for="input-customer-name">訂購人姓名 <span style="color:var(--primary)">*</span></label>
+                  <input type="text" id="input-customer-name" placeholder="請輸入姓名" required>
+                </div>
+                <div class="form-group">
+                  <label for="input-customer-phone">連絡電話 <span style="color:var(--primary)">*</span></label>
+                  <input type="tel" id="input-customer-phone" placeholder="如 0912345678" required>
+                </div>
+                <div class="form-group" style="grid-column: span 2">
+                  <label for="input-pickup-time">預計取餐時間 <span style="color:var(--primary)">*</span></label>
+                  <select id="input-pickup-time">
+                    <option value="立即取餐">立即取餐 (約10-15分鐘)</option>
+                    <option value="30分鐘後">30分鐘後</option>
+                    <option value="1小時後">1小時後</option>
+                    <option value="其他時間">其他時間 (請於備註欄說明)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Dinein Fields -->
+              <div id="dinein-fields" class="form-group" style="display: none;">
+                <label for="input-table-number">內用桌號 <span style="color:var(--primary)">*</span></label>
+                <input type="number" id="input-table-number" placeholder="請輸入桌號" min="1" max="30">
+              </div>
+
+              <!-- Special Request -->
+              <div class="form-group">
+                <label for="input-notes">特殊備註 (選填)</label>
+                <textarea id="input-notes" rows="3" placeholder="如有其他客製化需求，請在此填寫..."></textarea>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Order Summary -->
+        <div class="checkout-summary-card">
+          <h4 style="font-weight: 800; margin-bottom: 20px; font-size: 1.15rem; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">訂單明細</h4>
+          
+          <div id="checkout-items-list" class="cart-items-list">
+            <!-- Dynamically populated -->
+          </div>
+
+          <div class="cart-summary">
+            <div class="summary-row">
+              <span>品項小計</span>
+              <span id="summary-subtotal">$0</span>
+            </div>
+            <div class="summary-row total">
+              <span>應付總額</span>
+              <span id="summary-total">$0</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:24px;">
+            <button type="submit" form="checkout-order-form" class="btn btn-primary" id="btn-submit-order" style="width:100%">
+              <i class="fa-solid fa-circle-check"></i> 確認提交訂單
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-back-to-menu" style="width:100%">
+              <i class="fa-solid fa-arrow-left"></i> 返回修改餐點
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. LIVE ORDER TRACKER -->
+    <section id="tracker-screen" class="tracker-section fade-in">
+      <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2>訂單提交成功！</h2>
+      <div class="order-id-label">您的訂單編號為：<span id="tracker-order-id">#0000</span></div>
+
+      <!-- Live Stepper Progress -->
+      <div class="stepper">
+        <div id="stepper-progress-bar" class="stepper-progress-bar"></div>
+        
+        <!-- Step 1: Placed -->
+        <div class="step completed" id="step-placed">
+          <div class="step-badge"><i class="fa-solid fa-paper-plane"></i></div>
+          <div class="step-info">
+            <div class="step-title">訂單已送出</div>
+            <div class="step-desc" id="step-time-placed">正在等待商家接單</div>
+          </div>
+        </div>
+
+        <!-- Step 2: Preparing -->
+        <div class="step" id="step-preparing">
+          <div class="step-badge"><i class="fa-solid fa-fire"></i></div>
+          <div class="step-info">
+            <div class="step-title">餐點製作中</div>
+            <div class="step-desc">美味需要等待，主廚正為您準備</div>
+          </div>
+        </div>
+
+        <!-- Step 3: Ready -->
+        <div class="step" id="step-ready">
+          <div class="step-badge"><i class="fa-solid fa-bell"></i></div>
+          <div class="step-info">
+            <div class="step-title">請前往取餐</div>
+            <div class="step-desc" id="step-ready-instruction">餐點已完成，請至櫃檯取餐或送餐</div>
+          </div>
+        </div>
+
+        <!-- Step 4: Completed -->
+        <div class="step" id="step-completed">
+          <div class="step-badge"><i class="fa-solid fa-utensils"></i></div>
+          <div class="step-info">
+            <div class="step-title">交易完成</div>
+            <div class="step-desc">感謝您的光臨，祝您用餐愉快！</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Details -->
+      <div class="tracker-details-box">
+        <div class="tracker-details-title">訂購細節</div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:0.95rem;">
+          <div style="display:flex; justify-content:space-between">
+            <span style="color:var(--text-muted)">取餐方式</span>
+            <span id="tracker-info-type" style="font-weight:700">外帶自取</span>
+          </div>
+          <div id="tracker-info-detail-row" style="display:flex; justify-content:space-between">
+            <span id="tracker-info-detail-label" style="color:var(--text-muted)">預計取餐時間</span>
+            <span id="tracker-info-detail-value" style="font-weight:700">立即取餐</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-top: 1px solid var(--border-color); padding-top:10px;">
+            <span style="color:var(--text-muted)">訂單總額</span>
+            <span id="tracker-info-total" style="font-weight:800; color:var(--primary)">$0</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-restart-order">
+        <i class="fa-solid fa-rotate-left"></i> 再點一次
+      </button>
+    </section>
+
+  </main>
+
+  <!-- CUSTOMIZATION MODAL (DIALOG) -->
+  <div class="modal-overlay" id="customization-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-item-title">商品名稱</h3>
+        <button class="modal-close" id="modal-close-btn" aria-label="關閉對話框">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <div class="modal-body" id="modal-options-container">
+        <!-- Dynamically generated based on item clicked -->
+      </div>
+      
+      <div class="modal-footer">
+        <div class="quantity-section">
+          <span class="quantity-title">購買數量</span>
+          <div class="quantity-control">
+            <button class="quantity-btn" id="modal-qty-minus" aria-label="減少數量">-</button>
+            <span class="quantity-val" id="modal-qty-val">1</span>
+            <button class="quantity-btn" id="modal-qty-plus" aria-label="增加數量">+</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="modal-confirm-btn" style="width:100%; margin-top:20px;">
+          <i class="fa-solid fa-cart-plus"></i> 確定加入購物車 - <span id="modal-total-price">$0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART SIDEBAR DRAWER -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>購物清單</h3>
+      <button class="modal-close" id="cart-close-btn" aria-label="關閉購物車">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <div class="cart-drawer-body">
+      <!-- Empty Cart Message -->
+      <div class="cart-empty" id="cart-empty-message">
+        <div class="cart-empty-icon">🛒</div>
+        <p>您的購物車空空如也<br>快去選購好吃的羹麵和飲料吧！</p>
+      </div>
+
+      <!-- Active Cart Items List -->
+      <div id="cart-items-container" class="cart-items-list" style="display: none;">
+        <!-- Dynamically populated -->
+      </div>
+      
+      <!-- Cart Totals -->
+      <div id="cart-summary-section" class="cart-summary" style="display: none;">
+        <div class="summary-row">
+          <span>餐點數量</span>
+          <span id="cart-summary-count">0 件</span>
+        </div>
+        <div class="summary-row total">
+          <span>應付小計</span>
+          <span id="cart-summary-total">$0</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="cart-drawer-footer" id="cart-footer-section" style="display: none;">
+      <button class="btn btn-primary" id="cart-checkout-btn" style="width: 100%">
+        <i class="fa-solid fa-cash-register"></i> 前往結帳
+      </button>
+    </div>
+  </div>
+
+  <!-- MERCHANT DASHBOARD SIMULATOR -->
+  <div class="merchant-overlay" id="merchant-overlay"></div>
+  
+  <button class="merchant-toggle-btn" id="merchant-toggle-btn">
+    <i class="fa-solid fa-shop"></i> 商家模擬控制台
+  </button>
+  
+  <div class="merchant-panel" id="merchant-panel">
+    <div class="merchant-header">
+      <h4><i class="fa-solid fa-desktop"></i> 商家管理端系統 (虛擬模擬)</h4>
+      <button class="modal-close" id="merchant-close-btn" style="background:rgba(255,255,255,0.05); color:#ECE8E5">
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </div>
+    
+    <div class="merchant-body">
+      <div style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+        <p style="font-size:0.85rem; color:#8C837E;">您可以在此以「老闆」身分操作，推進前台點餐顧客的訂單狀態！</p>
+        <button class="merchant-btn" id="merchant-clear-all" style="background:#8C2A18; color:white;">
+          <i class="fa-solid fa-trash"></i> 清空全部訂單紀錄
+        </button>
+      </div>
+      
+      <div style="overflow-x:auto;">
+        <table class="merchant-orders-table">
+          <thead>
+            <tr>
+              <th>訂單編號</th>
+              <th>取餐方式</th>
+              <th>顧客資訊</th>
+              <th>餐點明細</th>
+              <th>金額</th>
+              <th>狀態</th>
+              <th>控制操作</th>
+            </tr>
+          </thead>
+          <tbody id="merchant-orders-tbody">
+            <!-- Dynamically populated with orders -->
+            <tr>
+              <td colspan="7" style="text-align:center; padding:40px; color:#7A726E;">
+                目前暫無訂單，請於前台送出訂單後在此操作。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
